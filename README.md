@@ -1,14 +1,33 @@
-# ফেলুদা
+# ফেলুদা · Feluda
 
 **Prodosh C. Mitter**<br>
 Private Investigator<br>
 21 Rajani Sen Road, Ballygunge, Kolkata
 
+**[Download the full-resolution poster · 5,406 × 7,680 PNG · 35.5 MB](https://raw.githubusercontent.com/SyntaxGhost404/art/main/output/Feluda.png)**
+
+On a phone, press and hold the link and choose **Download link**. If the image opens in your browser, press and hold the image and choose **Save image** or **Download image**.
+
+<a href="https://raw.githubusercontent.com/SyntaxGhost404/art/main/output/Feluda.png"><img src="output/Feluda-preview.jpg" width="400" alt="Feluda in an olive shawl, seated beside a reading lamp with smoke curling above his hand"></a>
+
 The main poster keeps the detective’s steady gaze. The companion drawing takes its smile and slight head tilt from the portrait photographs. Both editions use the same room and pose.
+
+## Original files
+
+| Artwork | Download |
+| --- | --- |
+| Main poster | [5,406 × 7,680 PNG](https://raw.githubusercontent.com/SyntaxGhost404/art/main/output/Feluda.png) · [Layered SVG](https://raw.githubusercontent.com/SyntaxGhost404/art/main/output/Feluda.svg) |
+| Smiling portrait | [3,604 × 5,120 PNG](https://raw.githubusercontent.com/SyntaxGhost404/art/main/output/Feluda-smile.png) · [Layered SVG](https://raw.githubusercontent.com/SyntaxGhost404/art/main/proofs/Feluda-smile.svg) |
+| Portrait detail | [2,160 × 2,160 PNG](https://raw.githubusercontent.com/SyntaxGhost404/art/main/output/Feluda-detail.png) · [SVG detail](https://raw.githubusercontent.com/SyntaxGhost404/art/main/proofs/detail.svg) |
+| Print edition | [A3 PDF with vector lettering](https://raw.githubusercontent.com/SyntaxGhost404/art/main/output/pdf/Feluda-A3.pdf) |
+| Preview | [1,802 × 2,560 JPEG](https://raw.githubusercontent.com/SyntaxGhost404/art/main/output/Feluda-preview.jpg) |
+| Both editable editions with drawing code | [Original source package](https://raw.githubusercontent.com/SyntaxGhost404/art/main/output/Feluda-source.zip) |
+
+The [output folder](output/) holds the original exports. The [proofs folder](proofs/) preserves the studies, alternative drafts, source snapshots and print layers. To verify the original downloads on Linux, run `sha256sum -c SHA256SUMS` from the repository root.
 
 ## Open the drawings
 
-Open either SVG in the `Editable` folder in Inkscape to see the 18 named layers. Each file is self-contained. The Bengali wordmark, the signature and the small serif lettering are paths and need no fonts.
+Open the main or smiling poster SVG in Inkscape to see the 18 named layers. Both are also in the source package’s `Editable` folder. Each file is self-contained. The Bengali wordmark, the signature and the small serif lettering are paths and need no fonts.
 
 - Layer 13 holds the portrait. Its groups separate the hair, face, eyes, moustache, beard, nose, mouth and ears.
 - Layer 14 holds the rising smoke.

@@ -1,6 +1,6 @@
-/proofs/
+/proofs/pack/
+/proofs/rebuild/
 /export/
 node_modules/
 *.log
-/output/
 /tmp/
