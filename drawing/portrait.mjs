@@ -394,4 +394,4 @@ export function portrait(smile=false){
  if(smile)features+=pp([['894123','M128 246 Q110 262 97 284 L106 261Z',.61],['663120','M115 251 Q99 266 91 290 L95 271Z',.54],['ffe3a7','M89 271L96 259L115 248L103 259Z',.51],['371e19','M193 250 L212 265 L229 288 L217 265Z',.76],['803e28','M69 214 L83 219 L78 220Z',.61]])
  return label('Portrait',ears()+planes()+features+mouth(smile)+beard(smile)+nose()+hair())
 }
-export function head(smile=false){return tr('translate(440.2 502.5) rotate(1) scale(.222 .225) translate(-160 -212)',portrait(smile))}
+export function head(smile=false){return tr('translate(440.2 504.0) rotate(1.7) scale(.222 .225) translate(-160 -212)',portrait(smile))}
