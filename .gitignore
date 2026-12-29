@@ -1,0 +1,4 @@
+/proofs/
+/export/
+node_modules/
+*.log
