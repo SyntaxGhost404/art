@@ -11,7 +11,7 @@ const tag = v => v?' '+v:''
 export const def = (id,s) => {if(!defs.has(id))defs.set(id,s);return '$'+id}
 export const group = (s, a=1, extra='') => '<g'+alpha(a)+tag(extra)+'>'+s+'</g>\n'
 export const tr = (t,s, a=1) => group(s,a,'transform="'+t+'"')
-export const label = (name,s,t='')=>group(s,1,'id="'+name.toLowerCase().replace(/\W+/g,'-')+'" inkscape:label="'+name+'"'+(t?' transform="'+t+'"':''))
+export const label = (name,s,t='')=>group(s,1,'id="art-'+(name==='ফেলুদা'?'feluda':name.toLowerCase().replace(/\W+/g,'-'))+'" inkscape:label="'+name+'"'+(t?' transform="'+t+'"':''))
 export const layer = (name,s) => group('\n'+s,1,'inkscape:groupmode="layer" id="layer-'+name.toLowerCase().replace(/\W+/g,'-')+'" inkscape:label="'+name+'"')
 export const path=(d,c,a=1,extra='')=>'<path fill="'+colour(c)+'" d="'+d+'"'+alpha(a)+tag(extra)+'/>\n'
 export const line=(d,c,w=1,a=1,extra='')=>path(d,'none',a,'stroke="'+colour(c)+'" stroke-width="'+num(w)+'"'+tag(extra))
@@ -35,12 +35,32 @@ export const lin=(id,x,y,u,v,s)=>def(id,'<linearGradient id="'+id+'" x1="'+x+'" 
 export const rad=(id,x,y,u,v,s,angle=0)=>def(id,'<radialGradient id="'+id+'" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate('+x+' '+y+') rotate('+angle+') scale('+u+' '+v+')">'+stops(s)+'</radialGradient>\n')
 export const clip=(shape,s,id='crop-'+ ++clipNo)=>{def(id,'<clipPath clipPathUnits="userSpaceOnUse" id="'+id+'">'+shape+'</clipPath>\n');return group(s,1,'clip-path="'+ref(id)+'"')}
 export const inPath=(d,s,id)=>clip(path(d,'000000'),s,id)
-export const blur=(r,s,a=1)=>{
- let id='soft-'+(''+r).replace('.','p')
- def(id,'<filter color-interpolation-filters="sRGB" id="'+id+'" x="-90%" y="-90%" width="280%" height="280%"><feGaussianBlur stdDeviation="'+r+'"/></filter>\n')
+export const blur=(r,s,a=1,padding=65)=>{
+ let id='soft-'+(''+r).replace('.','p')+'-'+padding
+ let length=100+2*padding
+ def(id,'<filter color-interpolation-filters="sRGB" id="'+id+'" x="-'+padding+'%" y="-'+padding+'%" width="'+length+'%" height="'+length+'%"><feGaussianBlur stdDeviation="'+r+'"/></filter>\n')
  return group(s,a,'filter="'+ref(id)+'"')
 }
 export function finish(s,box=[0,0,901,1280],meta='Feluda • Prodosh C. Mitter'){
  let [x,y,w,h]=box
- return '<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="'+w+'" height="'+h+'" viewBox="'+box.join(' ')+'" stroke-linejoin="round" stroke-linecap="round">\n<title>'+meta+'</title>\n<desc>ফেলুদা • A portrait in lamplight. Original hand-drawn paths, lettering and paper textures.</desc>\n<defs>\n'+[...defs.values()].join('')+'</defs>\n'+s+'</svg>\n'
+ return '<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="'+w+'" height="'+h+'" viewBox="'+box.join(' ')+'" stroke-linejoin="round" stroke-linecap="round">\n<title>'+meta+'</title>\n<desc>ফেলুদা • A bearded private investigator in an olive shawl sits with his legs crossed beside a lamp. Above him is the Bengali title, Feluda. The signature reads “Prodosh C. Mitter” with “PRIVATE INVESTIGATOR” and “21 Rajani Sen Road, Ballygunge, Kolkata” below it.</desc>\n<defs>\n'+[...defs.values()].join('')+'</defs>\n'+s+'</svg>\n'
 }
+
+// Mix the paint of an individual layer with a measured amount of grey or shade.
+// This works on both the solid inks and the stops of that layer's gradients.
+export function tones(draw,saturation=1,exposure=1,black=0){
+ const n=defs.size
+ let s=draw()
+ function tint(input){
+  return input.replace(/"#([a-fA-F0-9]{6})"/g,(_,hex)=>{
+   let col=[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16))
+   let grey=col[0]*.268+col[1]*.614+col[2]*.118
+   col=col.map(c=>Math.min(255,Math.max(0,Math.round((grey+(c-grey)*saturation)*exposure+black*(1-grey/255)))).toString(16).padStart(2,'0'))
+   return '"#'+col.join('')+'"'
+  })
+ }
+ for(let [k,v] of [...defs.entries()].slice(n))defs.set(k,tint(v))
+ return tint(s)
+}
+
+export function reset(){defs.clear();clipNo=0}

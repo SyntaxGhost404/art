@@ -2,3 +2,5 @@
 /export/
 node_modules/
 *.log
+/output/
+/tmp/
