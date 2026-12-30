@@ -23,7 +23,7 @@ function pixels(w,h,brush,alpha=false){
   for(let x=0;x<w;x++)screen[i+x]=Math.round(range(brush(x,y),0,255))
  }
  const data=[Buffer.from('89504e470d0a1a0a','hex'),chunk('IHDR',header)]
- if(alpha)data.push(chunk('PLTE',Buffer.alloc(768)),chunk('tRNS',Buffer.from(Array.from({length:256},(_,i)=>i))))
+ if(alpha)data.push(chunk('PLTE',Buffer.alloc(768,alpha==='light'?255:0)),chunk('tRNS',Buffer.from(Array.from({length:256},(_,i)=>i))))
  data.push(chunk('IDAT',deflateSync(screen,{level:9})),chunk('IEND',Buffer.alloc(0)))
  return 'data:image/png;base64,'+Buffer.concat(data).toString('base64')
 }
@@ -57,4 +57,30 @@ export function stipple(){
   return range(v,8,255)*range((w-x)/105)
  },true)
  return '<image id="stippling" x="-2" y="-3" width="387" height="907" preserveAspectRatio="none" xlink:href="'+pen+'"/>\n'
+}
+
+// A pair of ink screens, one for shadow and a much lighter one for the
+// tooth of the paper. The tones of the art remain editable below them.
+const transfer=new Map()
+function plate(id,side,width,height,key,isWhite=false){
+ if(!transfer.has(id)){
+  const r=seed(key)
+  const near=flecks(r,side,side,2.21,2.81,-.33)
+  const middle=flecks(r,side,side,4.3,4.1,.17)
+  const far=flecks(r,side,side,12.5,15,-.12)
+  const dry=flecks(r,side,side,1.23,1.27,.12)
+  const dots=pixels(side,side,(x,y)=>{
+   const rough=58*r(-1,1)+79*dry(x,y)+88*near(x,y)+65*middle(x,y)+27*far(x,y)
+   return isWhite? Math.max(0,rough*1.31+49) : Math.max(0,rough*1.19+78)
+  },isWhite?'light':'dark')
+  transfer.set(id,'<pattern id="'+id+'" patternUnits="userSpaceOnUse" width="'+width+'" height="'+height+'"><image x="0" y="0" width="'+width+'" height="'+height+'" preserveAspectRatio="none" xlink:href="'+dots+'"/></pattern>\n')
+ }
+ return define(id,transfer.get(id))
+}
+export function inkDots(){
+ return plate('charcoal',1050,343,348,4156)
+}
+export function press(){
+ const bright=plate('fibre',868,286,282,9173,true)
+ return box(-3,-3,1606,906,inkDots(),.096)+box(-3,-3,1606,906,bright,.014)
 }

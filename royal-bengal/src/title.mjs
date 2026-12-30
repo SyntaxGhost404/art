@@ -1,4 +1,5 @@
 // Two lines of cut lettering. Each counter and edge is a drawn contour.
+import {inkDots} from './paper.mjs'
 import {n,xy,seed,pick,poly,p,ink,line,group,tr,label,clip,lin,rad,box,ribbon} from './pens.mjs'
 export const view=[172,227,719,397]
 const green=[
@@ -111,6 +112,6 @@ export function title(){
   let x=r(190,870),y=r(424,582),z=r(.38,1.32)
   scratches+='M'+xy(x,y)+'l'+xy(z*3.4,-z*5.2)
  }
- const bottom=label('goyendagiri-cut','GOYENDAGIRI',relief(gold,17.7,19.6)+p(g,lin('amber-gold',430,420,450,577,'c99540 d9a654 d5a34e'),1,'fill-rule="evenodd"')+clip(g,stripes+line(scratches,'74470f',.46,.133),'ochre-inlay','evenodd'))
+ const bottom=label('goyendagiri-cut','GOYENDAGIRI',relief(gold,17.7,19.6)+p(g,lin('amber-gold',430,420,450,577,'c99540 d6a349 d29e43'),1,'fill-rule="evenodd"')+clip(g,stripes+line(scratches,'74470f',.46,.133)+label('gold-dust','Ink on ochre letters',box(181,416,703,178,inkDots(),.069)),'ochre-inlay','evenodd'))
  return top+bottom
 }
