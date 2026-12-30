@@ -1,3 +1,4 @@
+import {topshe} from './topshe.mjs'
 import {jatayu} from './jatayu.mjs'
 import {foreground} from './foreground.mjs'
 import {canopy} from './vines.mjs'
@@ -22,8 +23,11 @@ export function background(){
 }
 export function grain(){return layer('grain','16 • Printed surface',press())}
 export function companion(){return layer('jatayu','15 • Oli as Jatayu',jatayu())}
-export function scene(){return background()+figure()+foreground()+companion()+grain()}
+export function younger(){return layer('topshe','14b • Moin as Topshe',topshe())}
+export function scene(){return background()+figure()+foreground()+younger()+companion()+grain()}
+export function pair(){return background()+figure()+foreground()+companion()+grain()+heading()}
 export function solo(){return background()+figure()+foreground()+grain()+heading()}
+export function trio(){return figure()+foreground()+younger()+companion()+grain()}
 export function duo(){return figure()+foreground()+companion()+grain()}
 export function heading(){return layer('heading','17 • Hand lettering',title())}
 export function poster(){return scene()+heading()}

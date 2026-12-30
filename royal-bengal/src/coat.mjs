@@ -1,4 +1,4 @@
-import {n,xy,pt,mix,range,seed,pick,poly,p,pp,line,ll,ink,el,dot,group,tr,label,clip,lin,rad,box,nib,quill,ribbon,point,edge,tint} from './pens.mjs'
+import {xy,p,pp,line,ll,ink,el,label,clip,lin,box} from './pens.mjs'
 export const view=[1043,253,557,647]
 const black='010304',blue='006cd5',navy='002549'
 const body='M1330 340 L1348 297 L1463 327 L1481 405 L1515 434 L1514 440 L1521 447 Q1552 491 1574 568 Q1589 605 1595 695 L1606 849 L1610 913 L1110 914 Q1146 841 1158 782 L1173 728 L1175 708 L1190 680 L1184 664 L1204 631 L1202 572 L1256 388 L1299 358Z'

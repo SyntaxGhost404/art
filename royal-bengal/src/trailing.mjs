@@ -1,7 +1,6 @@
-import {n,xy,pt,mix,range,seed,pick,poly,p,pp,line,ll,ink,el,dot,group,tr,label,layer,clip,lin,rad,box,nib,quill,ribbon,point,edge,tint,radian} from './pens.mjs'
+import {range,seed,ll,label} from './pens.mjs'
 import {ivy,cluster} from './ivy.mjs'
 import {stem,shoots} from './vines.mjs'
-import {sweeps} from './brushes.mjs'
 export const view=[650,462,581,438]
 
 function miniature(){

@@ -1,7 +1,7 @@
 // Small reproducible, monochrome ink screens. A screen is calculated here
 // from numbers and written to the SVG inline. There are no external assets.
 import {deflateSync,crc32} from 'node:zlib'
-import {n,seed,range,box,group,define} from './pens.mjs'
+import {n,seed,range,box,define} from './pens.mjs'
 
 function chunk(tag,body){
  const data=Buffer.alloc(body.length+12)

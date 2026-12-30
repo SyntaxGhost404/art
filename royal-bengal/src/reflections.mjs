@@ -1,6 +1,6 @@
-import {n,xy,pt,mix,range,seed,pick,poly,p,pp,line,ll,ink,el,dot,group,tr,label,clip,lin,rad,box,nib,quill,ribbon,point,edge,tint,radian} from './pens.mjs'
+import {n,xy,mix,seed,pick,poly,p,pp,line,ll,ink,tr,label,clip,lin,rad,nib,point,edge} from './pens.mjs'
 import {aperture} from './iris.mjs'
-import {comb,sweeps,flocks} from './brushes.mjs'
+import {sweeps,flocks} from './brushes.mjs'
 // Silhouettes and cut highlights on small palms and fern fronds.
 function palm(r,x,y,span,height,count,c,h,k){
  let cut='',gleam='',light=''

@@ -1,7 +1,6 @@
-import {n,xy,pt,mix,range,seed,pick,poly,p,pp,line,ll,ink,el,dot,group,tr,label,layer,clip,lin,rad,box,nib,quill,ribbon,point,edge,tint,radian} from './pens.mjs'
-import {ivy,cluster} from './ivy.mjs'
+import {seed,ll,label,layer,edge} from './pens.mjs'
+import {cluster} from './ivy.mjs'
 import {stem,shoots} from './vines.mjs'
-import {sweeps} from './brushes.mjs'
 export const view=[950,398,650,502]
 
 // The two people are absent. Continue the creeper from the lower edge up

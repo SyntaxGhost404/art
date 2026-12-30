@@ -2,11 +2,11 @@
 import {execFileSync} from 'node:child_process'
 import {writeFileSync,mkdirSync} from 'node:fs'
 import {svg,box,reset} from './src/pens.mjs'
-const [,,subject='poster',tag=subject,size='1600',...parts]=process.argv
+const [,,subject='poster',tag=subject.replace(':','-'),size='1600',...parts]=process.argv
 const [file,exported]=subject.split(':')
 const mod=await import('./src/'+file+'.mjs')
 const [width,view]=[+size,parts.length===4?parts.map(Number):mod.view||[0,0,1600,900]]
-const out=process.env.PROOF_DIR||'../tmp/bengal/studies'
+const out=process.env.PROOF_DIR||'proofs'
 mkdirSync(out,{recursive:true})
 reset()
 let layer=mod[exported||file]()

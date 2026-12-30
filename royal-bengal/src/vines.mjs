@@ -1,4 +1,4 @@
-import {n,xy,pt,mix,range,seed,pick,poly,p,pp,line,ll,ink,el,dot,group,tr,label,layer,clip,lin,rad,box,nib,quill,ribbon,point,edge,tint,radian} from './pens.mjs'
+import {n,xy,seed,p,pp,line,ll,tr,label,clip,box,nib,edge} from './pens.mjs'
 import {sweeps} from './brushes.mjs'
 import {ivy,cluster} from './ivy.mjs'
 export const view=[962,0,638,900]

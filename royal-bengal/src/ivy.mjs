@@ -1,5 +1,4 @@
-import {n,xy,pt,mix,range,seed,pick,poly,p,pp,line,ll,ink,el,dot,group,tr,label,layer,clip,lin,rad,box,nib,quill,ribbon,point,edge,tint,radian} from './pens.mjs'
-import {sweeps} from './brushes.mjs'
+import {n,xy,pt,mix,seed,poly,p,line,ink,el,tr,clip,box,nib,point,edge} from './pens.mjs'
 export const view=[0,0,540,316]
 // In each lobe the third coordinate is the apex. The two shoulder points
 // on either side are where the smaller veins meet the edge of the blade.

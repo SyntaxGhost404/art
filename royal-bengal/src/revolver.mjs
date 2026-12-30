@@ -1,6 +1,6 @@
 // The grip and palm are painted first, then the four fingers, trigger guard
 // and barrel. The dark foreshortening is broken by a cool edge light.
-import {n,xy,seed,pick,poly,p,pp,line,ll,ink,el,dot,group,tr,label,clip,lin,rad,box,nib,quill} from './pens.mjs'
+import {p,pp,line,ll,ink,label} from './pens.mjs'
 export const view=[876,23,382,518]
 const black='010304',white='f4f9ff'
 function barrel(){

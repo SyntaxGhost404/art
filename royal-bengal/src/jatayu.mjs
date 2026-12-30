@@ -1,5 +1,4 @@
-import {n,xy,pt,mix,range,seed,pick,poly,p,pp,line,ll,ink,el,dot,group,tr,label,layer,clip,lin,rad,box,nib,quill,ribbon,point,edge,tint,radian} from './pens.mjs'
-import {sweeps,comb} from './brushes.mjs'
+import {xy,p,pp,line,ll,ink,el,dot,tr,label,clip,lin,rad,box} from './pens.mjs'
 import {oliPortrait} from './oli.mjs'
 import {tailoring} from './waistcoat.mjs'
 export const view=[1038,394,410,502]

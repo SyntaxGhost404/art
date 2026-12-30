@@ -84,8 +84,8 @@ export function ribbon(nodes,r=null,rough=0,step=2){
  return poly(a.concat(b.reverse()))
 }
 export function reset(){counter=0;resources.clear()}
-export function svg(content,viewport=[0,0,1600,900],width=viewport[2]){
+export function svg(content,viewport=[0,0,1600,900],width=viewport[2],description="An illustrated study for Feludar Goyendagiri."){
  let [x,y,w,h]=viewport
- const s='<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="'+width+'" height="'+n(width*h/w)+'" viewBox="'+[x,y,w,h].join(' ')+'" version="1.1" stroke-linejoin="round" stroke-linecap="round">\n<title>Feludar Goyendagiri · Royal Bengal Rahasya</title>\n<desc>A portrait as Feluda in cobalt, aiming a revolver in front of a Royal Bengal tiger’s eye. Climbing vines frame a reflection of the forest. Green and gold lettering at left reads FELUDAR GOYENDAGIRI.</desc>\n<defs>\n'+[...resources.values()].join('')+'</defs>\n'+content+'</svg>\n'
+ const s='<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="'+width+'" height="'+n(width*h/w)+'" viewBox="'+[x,y,w,h].join(' ')+'" version="1.1" stroke-linejoin="round" stroke-linecap="round">\n<title>Feludar Goyendagiri · Royal Bengal Rahasya</title>\n<desc>'+description.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</desc>\n<defs>\n'+[...resources.values()].join('')+'</defs>\n'+content+'</svg>\n'
  return s
 }

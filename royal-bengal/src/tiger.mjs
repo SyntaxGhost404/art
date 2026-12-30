@@ -1,7 +1,7 @@
 import {iris} from './iris.mjs'
 import {reflections} from './reflections.mjs'
 import {silver,lids} from './lids.mjs'
-import {layer,box} from './pens.mjs'
+import {layer} from './pens.mjs'
 export const view=[423,38,899,805]
 export function tiger(){
  return layer('silver','03 • Silver guard hairs',silver())

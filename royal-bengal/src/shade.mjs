@@ -1,5 +1,5 @@
-import {n,xy,pt,mix,range,seed,pick,poly,p,pp,line,ll,ink,el,dot,group,tr,label,layer,clip,lin,rad,box,nib,quill,ribbon,point,edge,tint,radian} from './pens.mjs'
-import {comb,flocks,sweeps} from './brushes.mjs'
+import {seed,p,pp,line,group,label,lin,rad,box,ribbon} from './pens.mjs'
+import {flocks,sweeps} from './brushes.mjs'
 import {stipple} from './paper.mjs'
 export const view=[0,0,373,900]
 
@@ -113,5 +113,5 @@ function hairs(){
  return a
 }
 export function shade(){
- return label('side-pelt','Copper streaks in the shade',box(-6,-6,1612,912,'000101')+copper()+hairs()+stipple())
+ return label('copper-shadow','Copper streaks in the shade',box(-6,-6,1612,912,'000101')+copper()+hairs()+stipple())
 }
