@@ -28,6 +28,8 @@ This is an unofficial fan illustration based on the 2025 *Royal Bengal Rahasya* 
 
 The drawing uses a 1,600 × 900 coordinate grid. The individual paths, lines, gradients and clips are written in JavaScript. The portrait studies use larger local grids to position the features before scaling them to the composition. The hairs, forest reflection, lettering and embroidered fabric all use vector strokes. The three embedded, single-colour ink screens come from the numerical paper textures in [paper.mjs](src/paper.mjs).
 
+The light falls from the upper left across all three faces. The portraits share warm peach highlights, dark brown shadows, cool reflections along the jaw and small white catchlights. Oli’s bronze rims and the reflections on his lenses are separate from his eyes in [oli-frames.mjs](src/oli-frames.mjs). Moin’s eyelids, brows and catchlights are drawn in [moin-eyes.mjs](src/moin-eyes.mjs).
+
 Open the Layers and Objects panel in Inkscape. The main drawing contains 18 layers.
 
 | Layer | Contents |
