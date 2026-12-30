@@ -10,7 +10,6 @@ function palm(r,x,y,span,height,count,c,h,k){
   const d=[x,y,x+dx*.23,y-dy*.62,x+dx*.7,y-dy,x+dx,y-dy*r(.74,1.1)]
   cut+=nib(d,.75,.32)
   for(const side of [-1,1]){
-   
    for(let i=0;i<11;i++){
     const v=(i+r(.58,1.18))/13+.04
     const l=(1-v*.55)*r(.67,1.27)*height*.155
@@ -37,7 +36,6 @@ function broad(r,x,y,w,h,angle,base,accent,hi=false){
 function undergrowth(){
  const r=seed(15547)
  let a=''
- 
  const front=[[576,352],[617,464],[693,547],[781,608],[885,639],[989,677],[1072,667],[1161,644],[1236,596],[1278,531]]
  const ground=poly(front.concat([[1275,763],[570,772]]))
  a+=p(ground,lin('forest-underfoot',789,578,838,686,'061813 0b1c18 060b0d 09050e'))
