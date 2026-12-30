@@ -1,6 +1,6 @@
 // Shallow part at the right temple, with the forelock falling across the left.
-import {p,pp,ink,ll,label,clip,seed} from './pens.mjs'
-import {plane,hair} from './oli-form.mjs'
+import {plane,p,pp,ink,ll,label,clip,seed} from './pens.mjs'
+import {hair} from './oli-form.mjs'
 const {contour,draw,lin}=plane(hair)
 import {sweeps,flocks} from './brushes.mjs'
 const outline='M75 349 L64 338 L54 331 L55 340 Q37 292 37 236 L33 253 Q29 220 34 179 Q35 136 70 109 L56 113 Q99 78 147 59 L142 54 Q162 55 181 48 Q213 32 252 32 L245 28 Q278 32 306 24 L300 29 L319 22 Q370 32 402 66 Q433 98 430 143 L444 150 L439 150 Q464 161 474 193 L466 185 L476 212 L470 204 Q476 246 466 281 L466 270 Q464 300 454 332 L447 346 L433 352 L427 396 L423 370 Q423 326 421 301 Q419 263 396 234 L391 236 L376 208 Q356 194 337 188 Q277 169 218 193 L224 188 Q204 191 185 204 L196 195 Q160 218 129 221 L141 214 Q75 231 75 315Z'

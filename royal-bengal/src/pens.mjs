@@ -89,3 +89,25 @@ export function svg(content,viewport=[0,0,1600,900],width=viewport[2],descriptio
  const s='<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="'+width+'" height="'+n(width*h/w)+'" viewBox="'+[x,y,w,h].join(' ')+'" version="1.1" stroke-linejoin="round" stroke-linecap="round">\n<title>Feludar Goyendagiri · Royal Bengal Rahasya</title>\n<desc>'+description.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</desc>\n<defs>\n'+[...resources.values()].join('')+'</defs>\n'+content+'</svg>\n'
  return s
 }
+
+// Place the control points of the pen strokes on the section. This operates
+// on the drawing before rasterisation. Sections only take absolute pairs.
+export function plane(at) {
+ const pair=/(-?(?:\d*\.)?\d+) (-?(?:\d*\.)?\d+)/g
+ function contour(d) {
+  if (/[a-zHVAT]/.test(d)) throw Error('Use absolute coordinate pairs in a section')
+  return d.replace(pair,(_,x,y)=>xy(...at(+x,+y)))
+ }
+ const draw=marks=>marks.replace(/ d="([^"]+)"/g,(_,d)=>' d="'+contour(d)+'"')
+ function radius(x,y,rx,ry){
+  const a=at(x-rx,y),b=at(x+rx,y),c=at(x,y-ry),d=at(x,y+ry)
+  return [(b[0]-a[0])*.5,(d[1]-c[1])*.5]
+ }
+ return {
+  contour,draw,
+  lin:(id,x,y,u,v,c)=>lin(id,...at(x,y),...at(u,v),c),
+  rad:(id,x,y,w,h,c,ang)=>rad(id,...at(x,y),...radius(x,y,w,h),c,ang),
+  el:(x,y,w,h,c,a)=>el(...at(x,y),...radius(x,y,w,h),c,a),
+  dot:(x,y,r,c,a)=>el(...at(x,y),r*.94,r,c,a)
+ }
+}

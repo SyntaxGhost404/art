@@ -2,7 +2,7 @@
 // 514-unit front elevation. Each station sets out its new position from
 // left to right, and the rise above the eye line. The cheek turns away
 // much faster at the far edge. The chin swings farther around than the ear.
-import {mix,range,xy,lin,rad,el} from './pens.mjs'
+import {mix,range} from './pens.mjs'
 
 function section(rows) {
  return x=>{
@@ -45,26 +45,4 @@ export function muzzle(x,y){
  const [u,v]=lips(x)
  const t=range((y-509)/98)
  return [u+t*17,y+v+t*5]
-}
-
-// Place the control points of the pen strokes on the section. This operates
-// on the drawing before rasterisation. Sections only take absolute pairs.
-export function plane(at) {
- const pair=/(-?(?:\d*\.)?\d+) (-?(?:\d*\.)?\d+)/g
- function contour(d) {
-  if (/[a-zHVAT]/.test(d)) throw Error('Use absolute coordinate pairs in a section')
-  return d.replace(pair,(_,x,y)=>xy(...at(+x,+y)))
- }
- const draw=marks=>marks.replace(/ d="([^"]+)"/g,(_,d)=>' d="'+contour(d)+'"')
- function radius(x,y,rx,ry){
-  const a=at(x-rx,y),b=at(x+rx,y),c=at(x,y-ry),d=at(x,y+ry)
-  return [(b[0]-a[0])*.5,(d[1]-c[1])*.5]
- }
- return {
-  contour,draw,
-  lin:(id,x,y,u,v,c)=>lin(id,...at(x,y),...at(u,v),c),
-  rad:(id,x,y,w,h,c,ang)=>rad(id,...at(x,y),...radius(x,y,w,h),c,ang),
-  el:(x,y,w,h,c,a)=>el(...at(x,y),...radius(x,y,w,h),c,a),
-  dot:(x,y,r,c,a)=>el(...at(x,y),r*.94,r,c,a)
- }
 }

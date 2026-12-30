@@ -73,10 +73,22 @@ def drawing(name, omit):
     assert len(root.findall('.//'+SVG+'image')) == 3
     assert sorted(textures) == [(868,868,8,3), (960,2250,8,3), (1050,1050,8,3)]
     assert count > 11000
-    if 'topshe' not in omit:
-        assert {'moin-gaze','moin-lips','moin-waves','moin-shirt'} <= ids
-    if 'jatayu' not in omit:
-        assert {'oli-mouth','oli-spectacles','oli-eye-line','oli-bag','oli-watch'} <= ids
+    # Make sure the editable components belong to the correct portrait.
+    parts = {
+        'feluda': {'face', 'gaze', 'feluda-brows', 'bridge', 'lips', 'hair',
+                   'beard', 'moustache'},
+        'jatayu': {'oli-complexion', 'oli-mouth', 'oli-spectacles', 'oli-eye-line',
+                   'oli-bag', 'oli-watch'},
+        'topshe': {'moin-complexion', 'moin-gaze', 'moin-brows', 'moin-nose',
+                   'moin-lips', 'moin-waves', 'moin-shirt'},
+    }
+    for role, required in parts.items():
+        if role in omit:
+            assert required.isdisjoint(ids), role
+        else:
+            layer = next(e for e in layers if e.get('id') == role)
+            groups = {e.get('id') for e in layer.iter(SVG+'g')}
+            assert required <= groups, (role, required - groups)
     print(name, len(layers), 'layers,', count, 'paths, three single-colour screens')
     # Include every definition as well as every layer when comparing editions.
     return {e.get('id'): sha256(xml.tostring(e)).digest()
