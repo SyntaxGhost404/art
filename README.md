@@ -1,5 +1,9 @@
 # ফেলুদা · Feluda
 
+**[Feludar Goyendagiri · Royal Bengal Rahasya](royal-bengal/)** · [Download the three-person poster in 8K](https://raw.githubusercontent.com/SyntaxGhost404/art/main/royal-bengal/output/Feludar-Goyendagiri.png)
+
+## Feluda by lamplight
+
 **Prodosh C. Mitter**<br>
 Private Investigator<br>
 21 Rajani Sen Road, Ballygunge, Kolkata
